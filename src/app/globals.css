@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Farbrollen. Wer die Marke wechseln will, tauscht nur diese Werte. */
+@theme inline {
+  --color-grund: #01050b;
+  --color-flaeche: #070e19;
+  --color-flaeche-hover: #0a1a2a;
+  --color-inhalt: #eaf7ff;
+  --color-nebentext: #8ca3b5;
+  --color-rahmen: #082432;
+  --color-rahmen-stark: #2c6783;
+  --color-akzent: #2fc7ff;
+  --color-akzent-hell: #5fdfff;
+  --color-akzent-dunkel: #052330;
+  --color-gut: #34d399;
+  --color-warnung: #fbbf24;
+  --color-fehler: #fb7185;
+  --color-info: #2fc7ff;
+
+  --font-sans: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-sora), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-wortmarke: var(--font-syncopate), var(--font-sora), sans-serif;
+
+  --radius-feld: 6px;
+  --radius-karte: 12px;
+  --radius-kachel: 16px;
+
+  --shadow-leuchten: 0 0 12px rgb(47 199 255 / 0.7);
+  --shadow-leuchten-weich: 0 0 18px rgb(47 199 255 / 0.25);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-grund);
+  background-image:
+    radial-gradient(60rem 40rem at 8% -10%, rgb(10 26 42 / 0.9), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 110%, rgb(10 26 42 / 0.8), transparent 60%);
+  background-attachment: fixed;
+  color: var(--color-inhalt);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(47 199 255 / 0.3);
+}
+
+/* Fokus-Ring in Akzentfarbe */
+:focus-visible {
+  outline: 2px solid var(--color-akzent);
+  outline-offset: 2px;
+}
+
+/* Waagerechter Schieberegler der Tabellen bleibt immer sichtbar */
+.schieber {
+  overflow-x: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #1d4256 transparent;
+}
+.schieber::-webkit-scrollbar {
+  height: 8px;
+}
+.schieber::-webkit-scrollbar-thumb {
+  background: #1d4256;
+  border-radius: 4px;
+}
+
+@keyframes einblenden {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.einblenden {
+  animation: einblenden 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .einblenden {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
